@@ -56,6 +56,12 @@ public class BSTree implements BSTreeADT, Serializable
 		return height;
 	}
 	
+	/**
+	 * Recursively calculates the height of the tree or subtree.
+	 *
+	 * @param node the root node of the subtree
+	 * @return the height of the subtree, or 0 if empty
+	 */
 	private int calculateHeight(BSTreeNode node) {
 
 	    // An empty subtree has a height of zero.
@@ -264,9 +270,12 @@ public class BSTree implements BSTreeADT, Serializable
 		}
 		return pos;
 	}
+	
 	/**
-	 * finds and removes the BSTreeNode with the smallest value
-	 * @return the removed BSTreeNode
+	 * Finds and removes the BSTreeNode with the smallest value.
+	 * Preserves its right child and recalculates the tree height.
+	 *
+	 * @return the removed BSTreeNode, or null if the tree is empty
 	 */
 	@Override
 	public BSTreeNode removeMin() {
@@ -297,9 +306,12 @@ public class BSTree implements BSTreeADT, Serializable
 	    height = calculateHeight(root);
 	    return pos;
 	}
+	
 	/**
-	 * finds and removes the BSTreeNode with the largest value
-	 * @return the removed node
+	 * Finds and removes the BSTreeNode with the largest value.
+	 * Preserves its left child and recalculates the tree height.
+	 *
+	 * @return the removed BSTreeNode, or null if the tree is empty
 	 */
 	@Override
 	public BSTreeNode removeMax() {
@@ -325,6 +337,13 @@ public class BSTree implements BSTreeADT, Serializable
 		return pos;
 	}
 	
+	/**
+	 * Recursively creates a copy of the tree structure and its elements
+	 * so that changes to the original tree do not affect the iterators.
+	 *
+	 * @param node the node being copied
+	 * @return the copied node, or null if the node is empty
+	 */
 	private BSTreeNode copyTree(BSTreeNode node) {
 
 	    // Stop when there are no more nodes.
@@ -373,9 +392,12 @@ public class BSTree implements BSTreeADT, Serializable
 
 			return !stack.isEmpty();
 		}
+		
 		/**
-		 * iterates to the next value in the tree
+		 * Iterates to the next value in the tree.
+		 *
 		 * @return the current value
+		 * @throws NoSuchElementException if no element to iterate to
 		 */
 		@Override
 		public String next() throws NoSuchElementException {
