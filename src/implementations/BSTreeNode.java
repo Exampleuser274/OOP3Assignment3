@@ -31,27 +31,55 @@ public class BSTreeNode implements Serializable
    
    private Metadata metadata;
    
+   /**
+    * Constructor for the BSTreeNode
+    * @param node the String that the BSTreeNode stores
+    */
    public BSTreeNode(String node) {
 	super();
 	this.node = node;
 	
 	this.metadata = new Metadata();
 }
+   /**
+    * returns the string stored in the BSTreeNode
+    * @return the String stored in the node
+    */
    public String getElement() {
 	return node;
    }
+   /**
+    * Sets the stored string to the supplied value
+    * @param content the new node value
+    */
    public void setElement(String content) {
 	this.node = content;
    }
+   /**
+    * returns the left child node
+    * @return the left child BSTreeNode
+    */
    public BSTreeNode getLeft() {
 	return left;
    }
+   /**
+    * sets the left child node to the supplied node
+    * @param left the new left child node
+    */
    public void setLeft(BSTreeNode left) {
 	this.left = left;
    }
+   /**
+    * returns the right child node
+    * @return the right child BSTreeNode
+    */
    public BSTreeNode getRight() {
 	return right;
    }
+   /**
+    * sets the right child node to the supplied value
+    * @param right the new right child node
+    */
    public void setRight(BSTreeNode right) {
 	this.right = right;
    }
