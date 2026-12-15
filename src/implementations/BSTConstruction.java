@@ -84,6 +84,14 @@ public class BSTConstruction {
      * @param fileName the name of the log file
      * @param lineNumber the line where the error occurred
      */
+    /**
+     * Searches the BST for an error code and adds it if it does not
+     * already exist. Records each occurrence in the node's metadata.
+     *
+     * @param errorCode the error code extracted from the log
+     * @param fileName the name of the log file
+     * @param lineNumber the line where the error occurred
+     */
     private void recordError(String errorCode, String fileName,
             int lineNumber) {
 
@@ -96,6 +104,7 @@ public class BSTConstruction {
             node = tree.search(errorCode);
         }
 
-        // WAITING FOR RNEL TO HANDLE THE METADATA SO WE CAN ADD IT TO THIS METHOD
+        // Record the filename and line number in the node's metadata.
+        node.getMetadata().addOccurrence(fileName, lineNumber);
     }
 }
