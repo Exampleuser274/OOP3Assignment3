@@ -1,8 +1,6 @@
 package implementations;
 
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.EmptyStackException;
 import java.util.NoSuchElementException;
 import java.util.Stack;
 import utilities.*;
@@ -30,9 +28,9 @@ import utilities.*;
  */
 public class BSTree implements BSTreeADT, Serializable
 {
-	int height;
-	int size;
-	BSTreeNode root;
+	private int height;
+	private int size;
+	private BSTreeNode root;
 	
 	@Override
 	public BSTreeNode getRoot() throws NullPointerException {
@@ -46,6 +44,21 @@ public class BSTree implements BSTreeADT, Serializable
 	public int getHeight() {
 
 		return height;
+	}
+	
+	private int calculateHeight(BSTreeNode node) {
+
+	    // An empty subtree has a height of zero.
+	    if (node == null) {
+	        return 0;
+	    }
+
+	    // Calculate the height of both subtrees.
+	    int leftHeight = calculateHeight(node.getLeft());
+	    int rightHeight = calculateHeight(node.getRight());
+
+	    // Return the height of the tallest subtree plus the current node.
+	    return Math.max(leftHeight, rightHeight) + 1;
 	}
 
 	@Override
@@ -213,22 +226,32 @@ public class BSTree implements BSTreeADT, Serializable
 
 	@Override
 	public BSTreeNode removeMin() {
-		BSTreeNode pos = root;
-		BSTreeNode prev = root;
-		if (root==null) {
-			return root;
-		}
-		if (root.getLeft()==null) {
-			clear();
-			return pos;
-		}
-		while(pos.getLeft()!=null) {
-			prev = pos;
-			pos = pos.getLeft();
-		}
-		prev.setLeft(null);
-		size--;
-		return pos;
+	    BSTreeNode pos = root;
+	    BSTreeNode prev = root;
+
+	    if (root == null) {
+	        return root;
+	    }
+
+	    // Replace the root with its right child if it is the minimum.
+	    if (root.getLeft() == null) {
+	        root = root.getRight();
+	        size--;
+	        height = calculateHeight(root);
+	        return pos;
+	    }
+
+	    // Find the smallest node in the tree.
+	    while (pos.getLeft() != null) {
+	        prev = pos;
+	        pos = pos.getLeft();
+	    }
+
+	    // Preserve the right child of the removed node.
+	    prev.setLeft(pos.getRight());
+	    size--;
+	    height = calculateHeight(root);
+	    return pos;
 	}
 
 	@Override
@@ -239,22 +262,44 @@ public class BSTree implements BSTreeADT, Serializable
 			return root;
 		}
 		if (root.getRight()==null) {
-			clear();
-			return pos;
+			root = root.getLeft();
+		    size--;
+		    height = calculateHeight(root);
+		    return pos;
 		}
 		while(pos.getRight()!=null) {
 			prev = pos;
 			pos = pos.getRight();
 		}
+		prev.setRight(pos.getLeft());
 		size--;
-		prev.setRight(null);
+		height = calculateHeight(root);
+		
 		return pos;
+	}
+	
+	private BSTreeNode copyTree(BSTreeNode node) {
+
+	    // Stop when there are no more nodes.
+	    if (node == null) {
+	        return null;
+	    }
+
+	    // Create a copy of the current node.
+	    BSTreeNode copy = new BSTreeNode(node.getElement());
+
+	    // Copy the left and right subtrees.
+	    copy.setLeft(copyTree(node.getLeft()));
+	    copy.setRight(copyTree(node.getRight()));
+
+	    return copy;
 	}
 
 	@Override
 	public Iterator inorderIterator() {
-		return new bstInOrderIterator(this.root);
+		return new bstInOrderIterator(copyTree(this.root));
 	}
+	
 	private class bstInOrderIterator implements Iterator{
 		private Stack<BSTreeNode> stack;
 		
@@ -263,6 +308,7 @@ public class BSTree implements BSTreeADT, Serializable
 			stack = new Stack<>();
 			pushAllLeft(root);
 		}
+		
 		@Override
 		public boolean hasNext() {
 
@@ -271,12 +317,19 @@ public class BSTree implements BSTreeADT, Serializable
 
 		@Override
 		public String next() throws NoSuchElementException {
-			BSTreeNode node = stack.pop();		
-			if (node.right!=null) {
-				pushAllLeft(node.right);
-			}
-			return node.getElement();
+		    if (!hasNext()) {
+		        throw new NoSuchElementException();
+		    }
+
+		    BSTreeNode node = stack.pop();
+
+		    if (node.right != null) {
+		        pushAllLeft(node.right);
+		    }
+
+		    return node.getElement();
 		}
+		
 		private void pushAllLeft(BSTreeNode node) {
 			while(node!=null) {
 				stack.push(node);
@@ -285,10 +338,12 @@ public class BSTree implements BSTreeADT, Serializable
 		}
 		
 	}
+	
 	@Override
 	public Iterator preorderIterator() {
-		return new bstPreOrderIterator(this.root);
+		return new bstPreOrderIterator(copyTree(this.root));
 	}
+	
 	private class bstPreOrderIterator implements Iterator{
 		private Stack<BSTreeNode> stack;
 		public bstPreOrderIterator(BSTreeNode root) {
@@ -318,10 +373,12 @@ public class BSTree implements BSTreeADT, Serializable
 		}
 		
 	}
+	
 	@Override
 	public Iterator postorderIterator() {
-		return new bstPostOrderIterator(this.root);
+		return new bstPostOrderIterator(copyTree(this.root));
 	}
+	
     private class bstPostOrderIterator implements Iterator{
     	private Stack<BSTreeNode> stack;
     	private BSTreeNode current;
