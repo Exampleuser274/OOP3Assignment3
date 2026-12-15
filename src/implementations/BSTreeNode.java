@@ -28,9 +28,14 @@ public class BSTreeNode implements Serializable
    String node;
    BSTreeNode left;
    BSTreeNode right;
+   
+   private Metadata metadata;
+   
    public BSTreeNode(String node) {
 	super();
 	this.node = node;
+	
+	this.metadata = new Metadata();
 }
    public String getElement() {
 	return node;
@@ -49,5 +54,12 @@ public class BSTreeNode implements Serializable
    }
    public void setRight(BSTreeNode right) {
 	this.right = right;
+   }
+   
+   public Metadata getMetadata() {
+	return metadata;
+   }
+   public void setMetadata(Metadata metadata) {
+	this.metadata = metadata;
    }
 }
