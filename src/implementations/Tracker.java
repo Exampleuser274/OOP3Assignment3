@@ -4,6 +4,11 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.PrintWriter;
 import utilities.Iterator;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 
 /**
  * Tracks errors from log files and generates reports based
@@ -87,22 +92,44 @@ public class Tracker {
             outputFile = args[2].substring(2);
         }
 
-        // Waiting for Oluwatofunm to finish serialization.
-        // Load the existing repository if it exists.
-        // Temporarily create a new BST until serialization is implemented.
-        BSTree tree = new BSTree();
+      
+        BSTree tree = loadRepository();
 
 
         // Process the supplied log file.
         BSTConstruction construction = new BSTConstruction(tree);
         construction.processFile(inputFile);
 
-        // Waiting for Oluwatofunm to finish.
-        // But this is where we will Save the updated BST to repository.ser.
+        saveRepository(tree);
 
         // Generate and output the requested report.
         String report = generateReport(tree, reportType);
         outputReport(report, outputFile);
+    }
+    
+    private static BSTree loadRepository() throws IOException {
+        File repository = new File("repository.ser");
+
+        if (!repository.exists()) {
+            return new BSTree();
+        }
+
+        try (ObjectInputStream input =
+                new ObjectInputStream(new FileInputStream(repository))) {
+
+            return (BSTree) input.readObject();
+
+        } catch (ClassNotFoundException e) {
+            throw new IOException("Unable to load repository.", e);
+        }
+    }
+
+    private static void saveRepository(BSTree tree) throws IOException {
+        try (ObjectOutputStream output =
+                new ObjectOutputStream(new FileOutputStream("repository.ser"))) {
+
+            output.writeObject(tree);
+        }
     }
 
     /**
