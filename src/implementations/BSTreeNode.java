@@ -23,11 +23,14 @@ import java.io.Serializable;
  * this class and its usages.
  * </p>
  */
+
 public class BSTreeNode implements Serializable
 {
-   String node;
-   BSTreeNode left;
-   BSTreeNode right;
+	
+	private static final long serialVersionUID = 1L;
+	String node;
+	BSTreeNode left;
+	BSTreeNode right;
    
    private Metadata metadata;
    
@@ -48,6 +51,7 @@ public class BSTreeNode implements Serializable
    public String getElement() {
 	return node;
    }
+   
    /**
     * Sets the stored string to the supplied value
     * @param content the new node value
@@ -55,6 +59,7 @@ public class BSTreeNode implements Serializable
    public void setElement(String content) {
 	this.node = content;
    }
+   
    /**
     * returns the left child node
     * @return the left child BSTreeNode
@@ -62,6 +67,7 @@ public class BSTreeNode implements Serializable
    public BSTreeNode getLeft() {
 	return left;
    }
+   
    /**
     * sets the left child node to the supplied node
     * @param left the new left child node
@@ -69,6 +75,7 @@ public class BSTreeNode implements Serializable
    public void setLeft(BSTreeNode left) {
 	this.left = left;
    }
+   
    /**
     * returns the right child node
     * @return the right child BSTreeNode
@@ -76,6 +83,7 @@ public class BSTreeNode implements Serializable
    public BSTreeNode getRight() {
 	return right;
    }
+   
    /**
     * sets the right child node to the supplied value
     * @param right the new right child node
@@ -84,9 +92,20 @@ public class BSTreeNode implements Serializable
 	this.right = right;
    }
    
+   /**
+    * Returns the metadata associated with this error code.
+    *
+    * @return the node's metadata
+    */
    public Metadata getMetadata() {
 	return metadata;
    }
+   
+   /**
+    * Sets the metadata associated with this error code.
+    *
+    * @param metadata the metadata to store
+    */
    public void setMetadata(Metadata metadata) {
 	this.metadata = metadata;
    }

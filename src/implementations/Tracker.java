@@ -92,7 +92,7 @@ public class Tracker {
             outputFile = args[2].substring(2);
         }
 
-      
+        // Load the existing repository or create a new BST.
         BSTree tree = loadRepository();
 
 
@@ -100,6 +100,7 @@ public class Tracker {
         BSTConstruction construction = new BSTConstruction(tree);
         construction.processFile(inputFile);
 
+        // Save the updated BST to the repository.
         saveRepository(tree);
 
         // Generate and output the requested report.
@@ -107,6 +108,13 @@ public class Tracker {
         outputReport(report, outputFile);
     }
     
+    /**
+     * Loads the existing BST from the repository file.
+     * Creates a new BST if the repository does not exist.
+     *
+     * @return the loaded or newly created BST
+     * @throws IOException if the repository cannot be loaded
+     */
     private static BSTree loadRepository() throws IOException {
         File repository = new File("repository.ser");
 
@@ -124,6 +132,12 @@ public class Tracker {
         }
     }
 
+    /**
+     * Saves the updated BST to the repository file.
+     *
+     * @param tree the BST to be saved
+     * @throws IOException if the repository cannot be saved
+     */
     private static void saveRepository(BSTree tree) throws IOException {
         try (ObjectOutputStream output =
                 new ObjectOutputStream(new FileOutputStream("repository.ser"))) {

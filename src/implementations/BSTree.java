@@ -28,6 +28,9 @@ import utilities.*;
  */
 public class BSTree implements BSTreeADT, Serializable
 {
+	// We declare this to make sure everything is consistent 
+	private static final long serialVersionUID = 1L;
+	
 	// height, size and root variables
 	private int height;
 	private int size;

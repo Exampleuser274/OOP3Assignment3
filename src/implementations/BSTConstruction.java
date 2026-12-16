@@ -78,13 +78,6 @@ public class BSTConstruction {
     }
 
     /**
-     * Searches the BST for an error code and adds it if it does not already exist.
-     *
-     * @param errorCode the error code extracted from the log
-     * @param fileName the name of the log file
-     * @param lineNumber the line where the error occurred
-     */
-    /**
      * Searches the BST for an error code and adds it if it does not
      * already exist. Records each occurrence in the node's metadata.
      *
